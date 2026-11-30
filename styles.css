@@ -1,0 +1,159 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --background: #1c1c1e;
+    --number-button: #505050;
+    --function-button: #a5a5a5;
+    --operator-button: #ff9500;
+    --science-button: #2f2f32;
+    --text-primary: #ffffff;
+    --text-muted: #a1a1a6;
+    --text-dark: #000000;
+    --gap: 8px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    padding: 16px;
+    background: #111111;
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Display",
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
+}
+
+.calculator {
+    width: min(820px, 100%);
+    padding: 18px 12px 12px;
+    background: var(--background);
+    border-radius: 28px;
+    box-shadow: 0 20px 50px rgb(0 0 0 / 45%);
+}
+
+/* Header */
+.calculator__header {
+    padding: 0 8px;
+}
+
+.window-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.window-control {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+}
+
+.window-control--close    { background: #ff5f57; }
+.window-control--minimize { background: #ffbd2e; }
+.window-control--maximize { background: #28c840; }
+
+/* Display */
+.calculator__display {
+    padding: 16px 12px;
+    color: var(--text-primary);
+    text-align: right;
+}
+
+.status {
+    display: flex;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.expression {
+    height: 28px;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 20px;
+    color: var(--text-muted);
+}
+
+.display {
+    display: block;
+    width: 100%;
+    height: 76px;
+    line-height: 76px;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 64px;
+    font-weight: 300;
+}
+
+/* Keys */
+.calculator__keys {
+    display: grid;
+    grid-template-columns: 6fr 4fr;
+    gap: var(--gap);
+}
+
+.keypad {
+    display: grid;
+    grid-template-rows: repeat(5, 56px);
+    gap: var(--gap);
+}
+
+.keypad--science { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.keypad--basic   { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.key {
+    border: none;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 24px;
+    color: var(--text-primary);
+    cursor: pointer;
+    user-select: none;
+    transition: transform 100ms ease, filter 100ms ease;
+}
+
+.key:hover  { filter: brightness(1.15); }
+.key:active { transform: scale(0.94); filter: brightness(1.35); }
+
+.key:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+}
+
+.key--number   { background: var(--number-button); }
+.key--operator { background: var(--operator-button); }
+.key--function { background: var(--function-button); color: var(--text-dark); }
+.key--science  { background: var(--science-button); font-size: 16px; }
+.key--wide     { grid-column: span 2; }
+
+/* Narrow screens: scientific keys sit above the basic keys */
+@media (max-width: 700px) {
+    .calculator {
+        max-width: 420px;
+    }
+
+    .calculator__keys {
+        grid-template-columns: 1fr;
+    }
+
+    .keypad--science {
+        grid-template-rows: repeat(5, 38px);
+        gap: 6px;
+    }
+
+    .key--science {
+        font-size: 13px;
+    }
+}
