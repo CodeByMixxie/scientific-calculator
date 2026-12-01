@@ -98,6 +98,17 @@
 
         </section>
 
+        <!-- Equation Solver -->
+        <form class="solver">
+            <label for="equation">Solve for x (up to x²)</label>
+            <div class="solver__row">
+                <input id="equation" type="text" placeholder="x^2 - 5x + 6 = 0"
+                    autocomplete="off" autocapitalize="off" spellcheck="false">
+                <button type="submit" class="key key--operator">Solve</button>
+            </div>
+            <output id="solution" class="solver__result" for="equation"></output>
+        </form>
+
     </main>
 
     <!-- type="module" lets app.js import from calc.js -->

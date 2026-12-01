@@ -138,6 +138,57 @@ body {
 .key--science  { background: var(--science-button); font-size: 16px; }
 .key--wide     { grid-column: span 2; }
 
+/* Equation solver */
+.solver {
+    margin-top: 16px;
+    padding: 16px 4px 4px;
+    border-top: 1px solid var(--science-button);
+    color: var(--text-primary);
+}
+
+.solver label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.solver__row {
+    display: flex;
+    gap: var(--gap);
+}
+
+.solver input {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding: 0 18px;
+    border: 1px solid var(--number-button);
+    border-radius: 999px;
+    background: var(--science-button);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 18px;
+}
+
+.solver input:focus-visible {
+    outline: 2px solid var(--operator-button);
+}
+
+.solver .key {
+    padding: 0 24px;
+    font-size: 18px;
+}
+
+.solver__result {
+    display: block;
+    min-height: 32px;
+    padding-top: 10px;
+    font-size: 22px;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
 /* Narrow screens: scientific keys sit above the basic keys */
 @media (max-width: 700px) {
     .calculator {

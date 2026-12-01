@@ -1,4 +1,5 @@
 import { Calculator } from "./calc.js";
+import { solveEquation } from "./solver.js";
 
 const calc = new Calculator();
 
@@ -59,6 +60,8 @@ const keyboardActions = {
 };
 
 document.addEventListener("keydown", (event) => {
+    // Let the equation box and its button handle their own keys
+    if (event.target.closest(".solver")) return;
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     const { key } = event;
 
@@ -70,6 +73,16 @@ document.addEventListener("keydown", (event) => {
     // Stops Enter from also clicking a focused button
     event.preventDefault();
     updateDisplay();
+});
+
+// Equation solver
+const solver = document.querySelector(".solver");
+const equation = document.querySelector("#equation");
+const solution = document.querySelector("#solution");
+
+solver.addEventListener("submit", (event) => {
+    event.preventDefault(); // stops the page from reloading
+    solution.textContent = solveEquation(equation.value);
 });
 
 function updateDisplay() {
